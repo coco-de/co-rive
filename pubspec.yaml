@@ -1,0 +1,19 @@
+name: co_rive
+description: A Dart library for programmatically creating Rive (.riv) animation files. Generate artboards, shapes, animations, and state machines in pure Dart.
+version: 0.1.0
+homepage: https://github.com/coco-de/co-rive
+repository: https://github.com/coco-de/co-rive
+issue_tracker: https://github.com/coco-de/co-rive/issues
+
+environment:
+  sdk: ^3.5.0
+
+executables:
+  co_rive:
+
+dependencies:
+  args: ^2.5.0
+
+dev_dependencies:
+  test: ^1.25.0
+  lints: ^5.0.0
