@@ -4,8 +4,14 @@ import '../model/enums.dart';
 import '../model/riv_object.dart';
 
 /// Tracks object IDs within an artboard for parent-child references.
+///
+/// In Rive's binary format, parentId references the sequential component ID
+/// assigned by the runtime as it reads objects. The Backboard is always
+/// component 0, so artboard content IDs start from an offset.
 class _IdAllocator {
-  int _nextId = 0;
+  _IdAllocator(this._nextId);
+
+  int _nextId;
 
   /// Allocates a new unique ID within this artboard scope.
   int allocate() => _nextId++;
@@ -44,13 +50,18 @@ class RiveColor {
 ///
 /// This is the main API for constructing Rive content.
 class ArtboardBuilder {
+  /// Creates an artboard builder.
+  ///
+  /// [componentIdStart] is the component ID offset in the global file.
+  /// The Backboard occupies ID 0, so the first artboard starts at 1.
   ArtboardBuilder({
     required this.name,
     required this.width,
     required this.height,
     this.originX = 0.0,
     this.originY = 0.0,
-  });
+    int componentIdStart = 1,
+  }) : _ids = _IdAllocator(componentIdStart);
 
   final String name;
   final double width;
@@ -58,7 +69,7 @@ class ArtboardBuilder {
   final double originX;
   final double originY;
 
-  final _ids = _IdAllocator();
+  final _IdAllocator _ids;
   final List<RivObject> _objects = [];
   final Map<int, int> _objectIndexById = {};
 

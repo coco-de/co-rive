@@ -20,27 +20,27 @@ abstract final class CoreProperty {
   static const int artboardOriginX = 11; // double (float)
   static const int artboardOriginY = 12; // double (float)
 
-  // --- Node (transform) ---
-  static const int x = 13; // double (float)
-  static const int y = 14; // double (float)
-  static const int rotation = 15; // double (float)
-  static const int scaleX = 20; // double (float)
-  static const int scaleY = 21; // double (float)
-  static const int opacity = 18; // double (float)
+  // --- Node (transform) --- verified from node.json + transform_component.json
+  static const int x = 13; // double (float) ✓ node.json
+  static const int y = 14; // double (float) ✓ node.json
+  static const int rotation = 15; // double (float) ✓ transform_component.json
+  static const int scaleX = 16; // double (float) ✓ transform_component.json
+  static const int scaleY = 17; // double (float) ✓ transform_component.json
+  static const int opacity = 18; // double (float) — world_transform_component.json
 
   // --- Parent ID ---
   static const int parentId = 5; // uint
 
-  // --- Rectangle ---
-  static const int rectangleCornerRadiusTL = 31; // double (float)
-  static const int rectangleCornerRadiusTR = 32; // double (float)
-  static const int rectangleCornerRadiusBL = 33; // double (float)
-  static const int rectangleCornerRadiusBR = 34; // double (float)
-  static const int rectangleLinkCornerRadius = 164; // bool (uint)
+  // --- Rectangle --- verified from shapes/rectangle.json
+  static const int rectangleCornerRadiusTL = 31; // double (float) ✓
+  static const int rectangleCornerRadiusTR = 161; // double (float) ✓ rectangle.json
+  static const int rectangleCornerRadiusBL = 162; // double (float) ✓ rectangle.json
+  static const int rectangleCornerRadiusBR = 163; // double (float) ✓ rectangle.json
+  static const int rectangleLinkCornerRadius = 164; // bool (uint) ✓ rectangle.json
 
-  // --- Parametric Path (Rectangle, Ellipse, etc.) ---
-  static const int pathWidth = 20; // double (float) — overloaded with scaleX
-  static const int pathHeight = 21; // double (float) — overloaded with scaleY
+  // --- Parametric Path (Rectangle, Ellipse, etc.) --- verified from parametric_path.json
+  static const int pathWidth = 20; // double (float) ✓
+  static const int pathHeight = 21; // double (float) ✓
 
   // --- Solid Color ---
   static const int solidColorValue = 37; // color (uint32 ARGB)
@@ -61,8 +61,8 @@ abstract final class CoreProperty {
   static const int strokeCap = 48; // uint (enum)
   static const int strokeJoin = 49; // uint (enum)
 
-  // --- Fill ---
-  static const int fillType = 40; // uint (enum: 0=nonZero, 1=evenOdd)
+  // --- Fill --- verified from shapes/paint/fill.json
+  static const int fillRule = 40; // uint (enum: 0=nonZero, 1=evenOdd) ✓
 
   // --- Trim Path ---
   static const int trimStart = 114; // double (float)
@@ -189,7 +189,7 @@ final Map<int, PropertyType> propertyTypeRegistry = {
   CoreProperty.strokeThickness: PropertyType.float,
   CoreProperty.strokeCap: PropertyType.uint,
   CoreProperty.strokeJoin: PropertyType.uint,
-  CoreProperty.fillType: PropertyType.uint,
+  CoreProperty.fillRule: PropertyType.uint,
   CoreProperty.rectangleCornerRadiusTL: PropertyType.float,
   CoreProperty.rectangleCornerRadiusTR: PropertyType.float,
   CoreProperty.rectangleCornerRadiusBL: PropertyType.float,
